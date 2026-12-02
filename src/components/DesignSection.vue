@@ -54,12 +54,12 @@ onMounted(() => {
 .typing-title.is-visible {
   border-right-color: #FF698C;
   animation:
-    typing 2.5s steps(23, end) forwards,
+    typing 2.5s steps(21, end) forwards,
     blink-light 0.75s step-end 2.5s infinite;
 }
 
 @keyframes typing {
   from { width: 0; }
-  to { width: 23.5ch; }
+  to { width: 21.7ch; }
 }
 </style>

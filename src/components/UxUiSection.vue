@@ -82,6 +82,6 @@ onMounted(() => {
 
 @keyframes typing {
   from { width: 0; }
-  to { width: 23.5ch; }
+  to { width: 23.3ch; }
 }
 </style>
