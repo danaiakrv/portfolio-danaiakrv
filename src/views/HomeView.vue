@@ -3,14 +3,15 @@
         <Navbar />
         <Banner />
         <AboutSection />
-        <hr class="w-1/2 mx-auto my-6 border-t border-gray-300" />
+        <DividerComponentDark />
         <FrontendSection />
-        <hr class="w-1/2 mx-auto my-6 border-t border-gray-300" />
-        <UxUiSection />
-        <hr class="w-1/2 mx-auto my-6 border-t border-gray-300" />
+        <DividerComponentLight />
         <GameSection />
-        <hr class="w-1/2 mx-auto my-6 border-t border-gray-300" />
-        <OtherSection />
+        <DividerComponentDark />
+        <UxUiSection />
+        <DividerComponentLight />
+        <DesignSection />
+        <BackToTopComponent />
         <Footer />
     </div>
 </template>
@@ -22,6 +23,9 @@ import AboutSection from '../components/AboutSection.vue'
 import FrontendSection from '../components/FrontendSection.vue'
 import UxUiSection from '../components/UxUiSection.vue'
 import GameSection from '../components/GameSection.vue'
-import OtherSection from '../components/OtherSection.vue'
+import DesignSection from '../components/DesignSection.vue'
 import Footer from '../components/Footer.vue'
+import DividerComponentLight from '../components/DividerComponentLight.vue'
+import DividerComponentDark from '../components/DividerComponentDark.vue'
+import BackToTopComponent from '../components/BackToTopComponent.vue'
 </script>

@@ -8,8 +8,8 @@
             </p>
             <div v-if="projectUrl" class="flex items-center mt-4">
                 <LinkIcon class="mr-2"/>
-                <p>
-                    <a :href="projectUrl" class="text-purple-800 hover:underline">View Project</a>
+                <p class="hover:scale-105">
+                    <a :href="projectUrl" class="hover:underline">View Project</a>
                 </p>
             </div>
             <p class="mt-3"> Tools used: </p>
@@ -18,7 +18,8 @@
             </div>
         </div>
         <div>
-            <div class="relative aspect-[16/11] max-w-2xl mx-auto overflow-hidden rounded-md shadow-lg mt-5 border-4">
+        <WindowComponent color="dark" class="pop" :title=windowTitle>
+            <div class="relative aspect-[16/11] max-w-2xl mx-auto overflow-hidden">
                 <div
                     class="flex h-full transition-transform duration-700 ease-out"
                     :style="{
@@ -49,6 +50,7 @@
                     &#10095;
                 </button>
             </div>
+            </WindowComponent>
             <p v-if="images[currentIndex]" class="text-sm mt-2 text-center">
                 {{ images[currentIndex].alt }}
             </p>
@@ -61,6 +63,7 @@
 import { ref } from 'vue';
 import LinkIcon from '../icons/LinkIcon.vue';
 import Tag from '../atoms/Tag.vue';
+import WindowComponent from '../WindowComponent.vue'
 
 defineProps({
     title: { type: String },
@@ -70,7 +73,8 @@ defineProps({
     images: {
         type: Array,
         default: () => []
-    }
+    },
+    windowTitle: { type: String }
 });
 
 const currentIndex = ref(0);
@@ -84,3 +88,34 @@ const prevSlide = () => {
   currentIndex.value = (currentIndex.value - 1 + totalSlides) % totalSlides;
 };
 </script>
+
+<style scoped>
+.pop {
+    opacity: 0;
+    transform: scale(0.8);
+}
+
+.pop.visible {
+    animation: pop 0.25s ease-out 0.2s forwards;
+}
+
+.modal-enter-active .modal-img {
+    animation: pop 0.25s ease-out forwards;
+}
+
+.modal-leave-active {
+    transition: opacity 0.15s ease;
+    opacity: 0;
+}
+
+@keyframes pop {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+</style>

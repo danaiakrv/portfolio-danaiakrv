@@ -3,8 +3,11 @@
     <h3>{{ title }}</h3>
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 lg:mt-10">
         <div class="order-2 lg:order-1">
-            <div class="aspect-[16/11] flex items-center justify-center">
-                <img :src="imageUrl1" :alt="imageAlt1" class="rounded-md cursor-pointer" @click="openModal(imageUrl1, imageAlt1)">
+        <!-- Main image -->
+            <div class="flex items-center justify-center">
+                <WindowComponent color="light" class="pop" :title=windowTitle>
+                    <img :src="imageUrl1" :alt="imageAlt1" class="cursor-pointer" @click="openModal(imageUrl1, imageAlt1)">
+                </WindowComponent>
             </div>
         </div>
         <div class="order-1 lg:order-2">
@@ -13,8 +16,8 @@
             </p>
             <div v-if="projectUrl" class="flex items-center mt-4">
                 <LinkIcon class="mr-2"/>
-                <p>
-                    <a :href="projectUrl" class="text-purple-800 hover:underline">View Project</a>
+                <p class="hover:scale-105">
+                    <a :href="projectUrl" class="hover:underline">View Project</a>
                 </p>
             </div>
             <p class="mt-3"> Tools used: </p>
@@ -25,19 +28,28 @@
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-2 mt-2 lg:mt-5">
+        <!-- 1st supporting image -->
         <div>
-            <div class="aspect-[16/11] flex items-center justify-center">
-                <img :src="imageUrl2"  :alt="imageAlt2" class="rounded-md cursor-pointer" @click="openModal(imageUrl2, imageAlt2)">
+            <div class="flex items-center justify-center">
+                <WindowComponent color="light" class="pop pop-1" :title=windowTitle>
+                    <img :src="imageUrl2"  :alt="imageAlt2" class="cursor-pointer" @click="openModal(imageUrl2, imageAlt2)">
+                </WindowComponent>
             </div>
         </div>
+        <!-- 2nd supporting image -->
         <div>
-            <div class="aspect-[16/11] flex items-center justify-center">
-                <img :src="imageUrl3"  :alt="imageAlt3" class="rounded-md cursor-pointer" @click="openModal(imageUrl3, imageAlt3)">
+            <div class="flex items-center justify-center">
+                <WindowComponent color="light" class="pop pop-2" :title=windowTitle>
+                    <img :src="imageUrl3"  :alt="imageAlt3" class="cursor-pointer" @click="openModal(imageUrl3, imageAlt3)">
+                </WindowComponent>
             </div>
         </div>
+        <!-- 3rd supporting image -->
         <div>
-            <div class="aspect-[16/11] flex items-center justify-center">
-                <img :src="imageUrl4" :alt="imageAlt4" class="rounded-md cursor-pointer" @click="openModal(imageUrl4, imageAlt4)">
+            <div class="flex items-center justify-center">
+                <WindowComponent color="light" class="pop pop-3" :title=windowTitle>
+                    <img :src="imageUrl4" :alt="imageAlt4" class="cursor-pointer" @click="openModal(imageUrl4, imageAlt4)">
+                </WindowComponent>
             </div>
         </div>
     </div>
@@ -79,6 +91,7 @@
 import { ref, onMounted, onUnmounted } from 'vue'
 import Tag from '../atoms/Tag.vue'
 import LinkIcon from '../icons/LinkIcon.vue'
+import WindowComponent from '../WindowComponent.vue'
 
 defineProps({
     title: { type: String },
@@ -92,7 +105,8 @@ defineProps({
     imageAlt1: { type: String },
     imageAlt2: { type: String },
     imageAlt3: { type: String },
-    imageAlt4: { type: String }
+    imageAlt4: { type: String },
+    windowTitle: { type: String }
 });
 
 const selectedImage = ref(null);
@@ -115,3 +129,38 @@ const handleKeyDown = (e) => {
 onMounted(() => window.addEventListener('keydown', handleKeyDown));
 onUnmounted(() => window.removeEventListener('keydown', handleKeyDown));
 </script>
+
+<style scoped>
+.pop {
+    opacity: 0;
+    transform: scale(0.8);
+}
+
+.pop.visible {
+    animation: pop 0.25s ease-out 0.2s forwards;
+}
+
+.pop.pop-1.visible { animation-delay: 0.15s; }
+.pop.pop-2.visible { animation-delay: 0.30s; }
+.pop.pop-3.visible { animation-delay: 0.45s; }
+
+.modal-enter-active .modal-img {
+    animation: pop 0.25s ease-out forwards;
+}
+
+.modal-leave-active {
+    transition: opacity 0.15s ease;
+    opacity: 0;
+}
+
+@keyframes pop {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+</style>
