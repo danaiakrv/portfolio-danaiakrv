@@ -1,7 +1,7 @@
 <template>
 <section id="design" class="section-style-light">
 <div class="section-inner">
-<h2 ref="typingTitle" class="pixelify-sans-pxlfont typing-title"> >> Illustration and Design</h2>
+<h2 ref="typingTitle" class="pixelify-sans-pxlfont typing-title"> >> Illustration & Design</h2>
     <ProjectCardSlider
         title="Digital and Traditional Art"
         description="Drawing traditionally has been my passion since childhood. Over time, I learned to create my artworks

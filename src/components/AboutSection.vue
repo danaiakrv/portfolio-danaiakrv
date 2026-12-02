@@ -39,16 +39,16 @@
 
                       <div class="flex flex-col gap-2 items-center justify-center">
                         <div class="w-25 h-25 sm:w-16 sm:h-16 flex items-center justify-center">
-                          <img src="/icons/icons_uxui.png" alt="UX/UI Research & Design" class="w-full h-full object-contain duration-300 hover:scale-105">
+                          <img src="/icons/icons_uxui.png" alt="UX/UI Research and Design" class="w-full h-full object-contain duration-300 hover:scale-105">
                         </div>
                         <p class="!text-xs !text-center leading-tight">UX/UI Research & Design</p>
                       </div>
 
                       <div class="flex flex-col gap-2 items-center justify-center">
                         <div class="w-25 h-25 sm:w-16 sm:h-16 flex items-center justify-center">
-                          <img src="/icons/icons_art.png" alt="Graphic Design & Art" class="w-full h-full object-contain duration-300 hover:scale-105">
+                          <img src="/icons/icons_art.png" alt="Illustration and Design" class="w-full h-full object-contain duration-300 hover:scale-105">
                         </div>
-                        <p class="!text-xs !text-center leading-tight">Graphic Design & Art</p>
+                        <p class="!text-xs !text-center leading-tight">Illustration & Design</p>
                       </div>
 
 
