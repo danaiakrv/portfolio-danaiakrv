@@ -20,7 +20,7 @@ h2 {
 }
 
 h3 {
-    @apply uppercase font-bold mb-2 text-lg xl:mt-0 md:text-2xl;
+    @apply uppercase font-bold my-5 text-lg xl:mt-0 md:text-2xl;
 }
 
 p {
@@ -55,7 +55,7 @@ p {
 }
 
 .section-style-dark a {
-    @apply text-rose-100;
+    color: #FF698C;
 }
 
 .pixelify-sans-pxlfont {
@@ -78,6 +78,6 @@ p {
 }
 
 @keyframes blink-dark {
-    0%, 100% { border-color: antiquewhite; }
+    0%, 100% { border-color: #FFE4E6; }
     50% { border-color: transparent; }
 }

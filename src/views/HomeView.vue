@@ -3,15 +3,15 @@
         <Navbar />
         <Banner />
         <AboutSection />
-        <DividerComponentDark />
-        <FrontendSection />
-        <DividerComponentLight />
+        <DividerDarkComp />
+        <WebSection />
+        <DividerLightComp />
         <GameSection />
-        <DividerComponentDark />
+        <DividerDarkComp />
         <UxUiSection />
-        <DividerComponentLight />
+        <DividerLightComp />
         <DesignSection />
-        <BackToTopComponent />
+        <BackToTopComp />
         <Footer />
     </div>
 </template>
@@ -19,13 +19,15 @@
 <script setup>
 import Navbar from '../components/Navbar.vue'
 import Banner from '../components/Banner.vue'
-import AboutSection from '../components/AboutSection.vue'
-import FrontendSection from '../components/FrontendSection.vue'
-import UxUiSection from '../components/UxUiSection.vue'
-import GameSection from '../components/GameSection.vue'
-import DesignSection from '../components/DesignSection.vue'
 import Footer from '../components/Footer.vue'
-import DividerComponentLight from '../components/DividerComponentLight.vue'
-import DividerComponentDark from '../components/DividerComponentDark.vue'
-import BackToTopComponent from '../components/BackToTopComponent.vue'
+
+import AboutSection from '../components/sections/AboutSection.vue'
+import WebSection from '../components/sections/WebSection.vue'
+import GameSection from '../components/sections/GameSection.vue'
+import UxUiSection from '../components/sections/UxUiSection.vue'
+import DesignSection from '../components/sections/DesignSection.vue'
+
+import DividerLightComp from '../components/components/DividerLightComp.vue'
+import DividerDarkComp from '../components/components/DividerDarkComp.vue'
+import BackToTopComp from '../components/components/BackToTopComp.vue'
 </script>

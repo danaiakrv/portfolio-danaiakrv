@@ -1,56 +1,39 @@
 <template>
 <div class="mt-15">
     <h3>{{ title }}</h3>
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+    <div class="grid grid-cols-1 lg:grid-cols-2 lg:mt-10">
         <div>
-            <p class="mt-3 lg:mr-10">
-                {{ description }}
-            </p>
-            <div v-if="projectUrl" class="flex items-center mt-4">
-                <LinkIcon class="mr-2"/>
-                <p class="hover:scale-105">
-                    <a :href="projectUrl" class="hover:underline">View Project</a>
-                </p>
-            </div>
-            <p class="mt-3"> Tools used: </p>
-            <div v-if="tags?.length" class="flex flex-wrap gap-2 my-4">
-                <Tag v-for="tag in tags" :key="tag">{{ tag }}</Tag>
-            </div>
+            <ChatBubbleLeftComp>
+                <div>{{ description }}</div>
+                <div v-if="projectUrl" class="flex items-center mt-4">
+                    <LinkIcon class="mr-2"/>
+                    <p class="hover:scale-105">
+                        <a :href="projectUrl" class="hover:underline">View Project</a>
+                    </p>
+                </div>
+                <p class="mt-3"> Tools used: </p>
+                <div v-if="tags?.length" class="flex flex-wrap gap-2 my-4">
+                    <Tag v-for="tag in tags" :key="tag">{{ tag }}</Tag>
+                </div>
+            </ChatBubbleLeftComp>
         </div>
         <div>
-            <WindowComponent color="light" class="pop" :title=windowTitle>
+            <WindowComp color="light" class="pop" :title=windowTitle>
                 <iframe height="315" class="w-full" :src="vidUrl" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-            </WindowComponent>
-        </div>
-    </div>
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-2 mt-2 lg:mt-5">
-        <!-- 1st supporting image -->
-        <div>
-            <div class="flex items-center justify-center">
-                <WindowComponent color="light" class="pop pop-1" :title=windowTitle>
-                    <img :src="imageUrl1"  :alt="imageAlt1" class="cursor-pointer" @click="openModal(imageUrl1, imageAlt1)">
-                </WindowComponent>
-            </div>
-        </div>
-        <!-- 2nd supporting image -->
-        <div>
-            <div class="flex items-center justify-center">
-                <WindowComponent color="light" class="pop pop-2" :title=windowTitle>
-                    <img :src="imageUrl2"  :alt="imageAlt2" class="cursor-pointer" @click="openModal(imageUrl2, imageAlt2)">
-                </WindowComponent>
-            </div>
-        </div>
-        <!-- 3rd supporting image -->
-        <div>
-            <div class="flex items-center justify-center">
-                <WindowComponent color="light" class="pop pop-3" :title=windowTitle>
-                    <img :src="imageUrl3" :alt="imageAlt3" class="cursor-pointer" @click="openModal(imageUrl3, imageAlt3)">
-                </WindowComponent>
-            </div>
+            </WindowComp>
         </div>
     </div>
 
-<!-- Lightbox Modal -->
+    <PhotoGallery3Comp
+            :gImage1=imageUrl1
+            :gImage2=imageUrl2
+            :gImage3=imageUrl3
+            :gImageAlt1=imageAlt1
+            :gImageAlt2=imageAlt2
+            :gImageAlt3=imageAlt3
+            :gWindowTitle=windowTitle
+        />
+
     <Teleport to="body">
         <Transition
             enter-active-class="transition-opacity duration-200 ease-out"
@@ -88,7 +71,9 @@
 import { ref, onMounted, onUnmounted } from 'vue'
 import Tag from '../atoms/Tag.vue'
 import LinkIcon from '../icons/LinkIcon.vue'
-import WindowComponent from '../WindowComponent.vue'
+import WindowComp from '../components/WindowComp.vue'
+import ChatBubbleLeftComp from '../components/ChatBubbleLeftComp.vue'
+import PhotoGallery3Comp from '../components/PhotoGallery3Comp.vue'
 
 defineProps({
     title: { type: String },
@@ -135,10 +120,6 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeyDown));
 .pop.visible {
     animation: pop 0.25s ease-out 0.2s forwards;
 }
-
-.pop.pop-1.visible { animation-delay: 0.15s; }
-.pop.pop-2.visible { animation-delay: 0.30s; }
-.pop.pop-3.visible { animation-delay: 0.45s; }
 
 .modal-enter-active .modal-img {
     animation: pop 0.25s ease-out forwards;

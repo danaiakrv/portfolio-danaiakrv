@@ -45,8 +45,8 @@
 
 <script setup>
 import { onMounted, ref } from 'vue'
-import ProjectCardSlider from './templates/ProjectCardSlider.vue'
-import ProjectCardLeft from './templates/ProjectCardLeft.vue'
+import ProjectCardSlider from '../templates/ProjectCardSlider.vue'
+import ProjectCardLeft from '../templates/ProjectCardLeft.vue'
 
 const typingTitle = ref(null)
 

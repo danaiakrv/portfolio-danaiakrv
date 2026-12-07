@@ -1,7 +1,7 @@
 <template>
-<section id="frontend" class="section-style-dark">
+<section id="web" class="section-style-dark">
 <div class="section-inner">
-<h2 ref="typingTitle" class="pixelify-sans-pxlfont typing-title"> >> Frontend Development</h2>
+<h2 ref="typingTitle" class="pixelify-sans-pxlfont typing-title"> >> Web Development</h2>
     <ProjectCardRight
         title="Taiyaki Webshop"
         description="This semester project is a responsive webshop for taiyakis, a traditional Japanese dessert.
@@ -41,8 +41,8 @@
 
 <script setup>
 import { onMounted, ref } from 'vue'
-import ProjectCardLeft from './templates/ProjectCardLeft.vue'
-import ProjectCardRight from './templates/ProjectCardRight.vue'
+import ProjectCardLeft from '../templates/ProjectCardLeft.vue'
+import ProjectCardRight from '../templates/ProjectCardRight.vue'
 
 const typingTitle = ref(null)
 
@@ -71,12 +71,12 @@ onMounted(() => {
 .typing-title.is-visible {
   border-right-color: antiquewhite;
   animation:
-    typing 2.5s steps(22, end) forwards,
+    typing 2.5s steps(17, end) forwards,
     blink-dark 0.75s step-end 2.5s infinite;
 }
 
 @keyframes typing {
   from { width: 0; }
-  to { width: 22.3ch; }
+  to { width: 17.7ch; }
 }
 </style>

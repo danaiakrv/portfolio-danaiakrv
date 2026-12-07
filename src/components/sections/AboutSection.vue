@@ -1,14 +1,14 @@
 <template>
 <section id="about" class="section-style-light">
 <div class="section-inner">
-    <h2 ref="typingTitle" class="pixelify-sans-pxlfont typing-title"> >> About me</h2>
+    <h2 ref="typingTitle" class="pixelify-sans-pxlfont typing-title mb-5 lg:mb-10"> >> About me</h2>
         <div class="grid gap-4 grid-cols-1 lg:grid-rows-[auto_1fr] items-start">
           <div class="xl:col-span-2">
-            <p class="my-3 lg:mr-10">
+            <ChatBubbleLeftComp>
               I am a developer by day and an artist by night. Always searching for new ways to make products more
               intuitive, efficient and enjoyable. Driven by my passion for design, I enjoy creating applications that combine
               functionality and visual appeal.
-            </p>
+            </ChatBubbleLeftComp>
           </div>
           <div class="lg:row-start-2 xl:col-span-2 xl:row-span-2 xl:row-start-2">
             <div class="lg:grid lg:grid-cols-2 lg:gap-10">
@@ -82,9 +82,9 @@
             </div>
           </div>
           <div class="lg:col-start-2 xl:col-start-3 lg:row-span-3 lg:row-start-1 flex justify-center">
-            <WindowComponent title="ME.PNG">
+            <WindowComp title="ME.PNG">
                 <img src="/images/me.png" alt="Portrait" class="w-full max-w-sm lg:w-120 lg:max-w-none mx-auto flex items-center justify-center">
-            </WindowComponent>
+            </WindowComp>
           </div>
 
         </div>
@@ -94,10 +94,11 @@
 
 <script setup>
 import { onMounted, ref } from 'vue'
-import EnvelopeIcon from './icons/EnvelopeIcon.vue'
-import LinkedInIcon from './icons/LinkedInIcon.vue'
-import GitHubIcon from './icons/GitHubIcon.vue'
-import WindowComponent from './WindowComponent.vue'
+import EnvelopeIcon from '../icons/EnvelopeIcon.vue'
+import LinkedInIcon from '../icons/LinkedInIcon.vue'
+import GitHubIcon from '../icons/GitHubIcon.vue'
+import WindowComp from '../components/WindowComp.vue'
+import ChatBubbleLeftComp from '../components/ChatBubbleLeftComp.vue'
 
 const typingTitle = ref(null)
 

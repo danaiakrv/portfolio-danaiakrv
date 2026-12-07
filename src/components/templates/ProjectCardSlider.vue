@@ -1,24 +1,24 @@
 <template>
 <div class="mt-15">
     <h3>{{ title }}</h3>
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+    <div class="grid grid-cols-1 lg:grid-cols-2 lg:mt-10">
         <div>
-            <p class="mt-3 lg:mr-10">
-                {{ description }}
-            </p>
-            <div v-if="projectUrl" class="flex items-center mt-4">
-                <LinkIcon class="mr-2"/>
-                <p class="hover:scale-105">
-                    <a :href="projectUrl" class="hover:underline">View Project</a>
-                </p>
-            </div>
-            <p class="mt-3"> Tools used: </p>
-            <div v-if="tags?.length" class="flex flex-wrap gap-2 my-4">
-                <Tag v-for="tag in tags" :key="tag">{{ tag }}</Tag>
-            </div>
+            <ChatBubbleLeftComp>
+                <div>{{ description }}</div>
+                <div v-if="projectUrl" class="flex items-center mt-4">
+                    <LinkIcon class="mr-2"/>
+                    <p class="hover:scale-105">
+                        <a :href="projectUrl" class="hover:underline">View Project</a>
+                    </p>
+                </div>
+                <p class="mt-3"> Tools used: </p>
+                <div v-if="tags?.length" class="flex flex-wrap gap-2 my-4">
+                    <Tag v-for="tag in tags" :key="tag">{{ tag }}</Tag>
+                </div>
+            </ChatBubbleLeftComp>
         </div>
         <div>
-        <WindowComponent color="dark" class="pop" :title=windowTitle>
+        <WindowComp color="dark" class="pop" :title=windowTitle>
             <div class="relative aspect-[16/11] max-w-2xl mx-auto overflow-hidden">
                 <div
                     class="flex h-full transition-transform duration-700 ease-out"
@@ -50,7 +50,7 @@
                     &#10095;
                 </button>
             </div>
-            </WindowComponent>
+            </WindowComp>
             <p v-if="images[currentIndex]" class="text-sm mt-2 text-center">
                 {{ images[currentIndex].alt }}
             </p>
@@ -63,7 +63,8 @@
 import { ref } from 'vue';
 import LinkIcon from '../icons/LinkIcon.vue';
 import Tag from '../atoms/Tag.vue';
-import WindowComponent from '../WindowComponent.vue'
+import WindowComp from '../components/WindowComp.vue'
+import ChatBubbleLeftComp from '../components/ChatBubbleLeftComp.vue'
 
 defineProps({
     title: { type: String },

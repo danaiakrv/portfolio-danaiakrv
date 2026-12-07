@@ -1,58 +1,41 @@
 <template>
 <div class="mt-15">
     <h3>{{ title }}</h3>
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 lg:mt-10">
+    <div class="grid grid-cols-1 lg:grid-cols-2 lg:mt-10">
         <div class="order-2 lg:order-1">
         <!-- Main image -->
             <div class="flex items-center justify-center">
-                <WindowComponent color="light" class="pop" :title=windowTitle>
+                <WindowComp color="light" class="pop" :title=windowTitle>
                     <img :src="imageUrl1" :alt="imageAlt1" class="cursor-pointer" @click="openModal(imageUrl1, imageAlt1)">
-                </WindowComponent>
+                </WindowComp>
             </div>
         </div>
-        <div class="order-1 lg:order-2">
-            <p class="mt-3 lg:mr-10">
-                {{ description }}
-            </p>
-            <div v-if="projectUrl" class="flex items-center mt-4">
-                <LinkIcon class="mr-2"/>
-                <p class="hover:scale-105">
-                    <a :href="projectUrl" class="hover:underline">View Project</a>
-                </p>
-            </div>
-            <p class="mt-3"> Tools used: </p>
-            <div v-if="tags?.length" class="flex flex-wrap gap-2 my-4">
-                <Tag v-for="tag in tags" :key="tag">{{ tag }}</Tag>
-            </div>
+        <div class="order-1 lg:order-2 flex justify-end">
+            <ChatBubbleRightComp>
+                <div>{{ description }}</div>
+                <div v-if="projectUrl" class="flex items-center mt-4">
+                    <LinkIcon class="mr-2"/>
+                    <p class="hover:scale-105">
+                        <a :href="projectUrl" class="hover:underline">View Project</a>
+                    </p>
+                </div>
+                <p class="mt-3"> Tools used: </p>
+                <div v-if="tags?.length" class="flex flex-wrap gap-2 my-4">
+                    <Tag v-for="tag in tags" :key="tag">{{ tag }}</Tag>
+                </div>
+            </ChatBubbleRightComp>
         </div>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-2 mt-2 lg:mt-5">
-        <!-- 1st supporting image -->
-        <div>
-            <div class="flex items-center justify-center">
-                <WindowComponent color="light" class="pop pop-1" :title=windowTitle>
-                    <img :src="imageUrl2"  :alt="imageAlt2" class="cursor-pointer" @click="openModal(imageUrl2, imageAlt2)">
-                </WindowComponent>
-            </div>
-        </div>
-        <!-- 2nd supporting image -->
-        <div>
-            <div class="flex items-center justify-center">
-                <WindowComponent color="light" class="pop pop-2" :title=windowTitle>
-                    <img :src="imageUrl3"  :alt="imageAlt3" class="cursor-pointer" @click="openModal(imageUrl3, imageAlt3)">
-                </WindowComponent>
-            </div>
-        </div>
-        <!-- 3rd supporting image -->
-        <div>
-            <div class="flex items-center justify-center">
-                <WindowComponent color="light" class="pop pop-3" :title=windowTitle>
-                    <img :src="imageUrl4" :alt="imageAlt4" class="cursor-pointer" @click="openModal(imageUrl4, imageAlt4)">
-                </WindowComponent>
-            </div>
-        </div>
-    </div>
+    <PhotoGallery3Comp
+        :gImage1=imageUrl2
+        :gImage2=imageUrl3
+        :gImage3=imageUrl4
+        :gImageAlt1=imageAlt2
+        :gImageAlt2=imageAlt3
+        :gImageAlt3=imageAlt4
+        :gWindowTitle=windowTitle
+    />
 
     <Teleport to="body">
         <Transition
@@ -91,7 +74,9 @@
 import { ref, onMounted, onUnmounted } from 'vue'
 import Tag from '../atoms/Tag.vue'
 import LinkIcon from '../icons/LinkIcon.vue'
-import WindowComponent from '../WindowComponent.vue'
+import WindowComp from '../components/WindowComp.vue'
+import ChatBubbleRightComp from '../components/ChatBubbleRightComp.vue'
+import PhotoGallery3Comp from '../components/PhotoGallery3Comp.vue'
 
 defineProps({
     title: { type: String },
@@ -109,25 +94,35 @@ defineProps({
     windowTitle: { type: String }
 });
 
-const selectedImage = ref(null);
+const selectedImage = ref(null)
+const openModal = (url, alt) => { if (url) selectedImage.value = { url, alt } }
+const closeModal = () => { selectedImage.value = null }
+const handleKeyDown = (e) => { if (e.key === 'Escape') closeModal() }
 
-const openModal = (url, alt) => {
-    if (!url) return;
-    selectedImage.value = { url, alt };
-};
+let observer = null
 
-const closeModal = () => {
-    selectedImage.value = null;
-};
+onMounted(() => {
+    window.addEventListener('keydown', handleKeyDown)
 
-const handleKeyDown = (e) => {
-    if (e.key === 'Escape' && selectedImage.value) {
-        closeModal();
-    }
-};
+    observer = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible')
+                    observer.unobserve(entry.target)
+                }
+            })
+        },
+        { threshold: 0.15 }
+    )
 
-onMounted(() => window.addEventListener('keydown', handleKeyDown));
-onUnmounted(() => window.removeEventListener('keydown', handleKeyDown));
+    document.querySelectorAll('.pop').forEach((el) => observer.observe(el))
+})
+
+onUnmounted(() => {
+    window.removeEventListener('keydown', handleKeyDown)
+    observer?.disconnect()
+})
 </script>
 
 <style scoped>
@@ -139,10 +134,6 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeyDown));
 .pop.visible {
     animation: pop 0.25s ease-out 0.2s forwards;
 }
-
-.pop.pop-1.visible { animation-delay: 0.15s; }
-.pop.pop-2.visible { animation-delay: 0.30s; }
-.pop.pop-3.visible { animation-delay: 0.45s; }
 
 .modal-enter-active .modal-img {
     animation: pop 0.25s ease-out forwards;

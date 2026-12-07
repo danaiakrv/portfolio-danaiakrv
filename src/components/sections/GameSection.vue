@@ -42,8 +42,8 @@
 
 <script setup>
 import { onMounted, ref } from 'vue'
-import ProjectCardVideo from './templates/ProjectCardVideo.vue'
-import ProjectCardRight from './templates/ProjectCardRight.vue'
+import ProjectCardVideo from '../templates/ProjectCardVideo.vue'
+import ProjectCardRight from '../templates/ProjectCardRight.vue'
 
 const typingTitle = ref(null)
 
