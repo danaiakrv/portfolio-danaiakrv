@@ -6,7 +6,7 @@
             <ChatBubbleLeftComp>
                 <div>{{ description }}</div>
                 <div v-if="projectUrl" class="flex items-center mt-4">
-                    <LinkIcon class="mr-2"/>
+                    <LinkIcon class="mr-2 !text-darkblack"/>
                     <p class="hover:scale-105">
                         <a :href="projectUrl" class="hover:underline">View Project</a>
                     </p>
@@ -26,46 +26,46 @@
     </div>
 
     <PhotoGallery3Comp
-            :gImage1=imageUrl2
-            :gImage2=imageUrl3
-            :gImage3=imageUrl4
-            :gImageAlt1=imageAlt2
-            :gImageAlt2=imageAlt3
-            :gImageAlt3=imageAlt4
-            :gWindowTitle=windowTitle
-            :gWindowColor=windowColor
+        :gImage1=imageUrl2
+        :gImage2=imageUrl3
+        :gImage3=imageUrl4
+        :gImageAlt1=imageAlt2
+        :gImageAlt2=imageAlt3
+        :gImageAlt3=imageAlt4
+        :gWindowTitle=windowTitle
+        :gWindowColor=windowColor
     />
 
     <Teleport to="body">
-            <Transition
-                enter-active-class="transition-opacity duration-200 ease-out"
-                enter-from-class="opacity-0"
-                enter-to-class="opacity-100"
-                leave-active-class="transition-opacity duration-150 ease-in"
-                leave-from-class="opacity-100"
-                leave-to-class="opacity-0"
+        <Transition
+            enter-active-class="transition-opacity duration-200 ease-out"
+            enter-from-class="opacity-0"
+            enter-to-class="opacity-100"
+            leave-active-class="transition-opacity duration-150 ease-in"
+            leave-from-class="opacity-100"
+            leave-to-class="opacity-0"
+        >
+            <div
+                v-if="selectedImage"
+                class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4"
+                @click.self="closeModal"
             >
-                <div
-                    v-if="selectedImage"
-                    class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4"
-                    @click.self="closeModal"
+                <button
+                    class="absolute top-5 right-5 text-white/80 hover:text-white text-3xl font-light focus:outline-none"
+                    aria-label="Close image popup"
+                    @click="closeModal"
                 >
-                    <button
-                        class="absolute top-5 right-5 text-white/80 hover:text-white text-3xl font-light focus:outline-none"
-                        aria-label="Close image popup"
-                        @click="closeModal"
-                    >
-                        &times;
-                    </button>
+                    &times;
+                </button>
 
-                    <img
-                        :src="selectedImage.url"
-                        :alt="selectedImage.alt"
-                        class="max-w-full max-h-[90vh] object-contain rounded-md"
-                    >
-                </div>
-            </Transition>
-        </Teleport>
+                <img
+                    :src="selectedImage.url"
+                    :alt="selectedImage.alt"
+                    class="max-w-full max-h-[90vh] object-contain rounded-md"
+                >
+            </div>
+        </Transition>
+    </Teleport>
 </div>
 </template>
 

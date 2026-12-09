@@ -17,7 +17,7 @@
                     <div class="grid grid-cols-3 gap-3 sm:gap-4 items-start mt-7">
                       <div class="flex flex-col gap-2 items-center justify-center">
                         <div class="indicator w-25 h-25 sm:w-16 sm:h-16 flex items-center justify-center">
-                          <span class="indicator-item badge badge-accent badge-xs sm:badge-sm !text-black pixelify-sans-pxlfont">FOCUS</span>
+                          <span class="indicator-item badge bg-lightturquoise badge-xs sm:badge-sm !text-darkblack pixelify-sans-pxlfont">FOCUS</span>
                           <img src="/icons/icons_frontend.png" alt="Frontend Development" class="w-full h-full object-contain duration-300 hover:scale-105">
                         </div>
                         <p class="!text-xs !text-center leading-tight">Frontend Development</p>

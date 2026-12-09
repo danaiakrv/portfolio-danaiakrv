@@ -14,7 +14,7 @@
             <ChatBubbleRightComp>
                 <div>{{ description }}</div>
                 <div v-if="projectUrl" class="flex items-center mt-4">
-                    <LinkIcon class="mr-2"/>
+                    <LinkIcon class="mr-2 !text-darkblack"/>
                     <p class="hover:scale-105">
                         <a :href="projectUrl" class="hover:underline">View Project</a>
                     </p>
