@@ -18,7 +18,7 @@
             </ChatBubbleLeftComp>
         </div>
         <div>
-            <WindowComp color="light" class="pop" :title=windowTitle>
+            <WindowComp :color="windowColor" class="pop" :title=windowTitle>
                 <iframe height="315" class="w-full" :src="vidUrl" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
             </WindowComp>
         </div>
@@ -32,43 +32,13 @@
             :gImageAlt2=imageAlt2
             :gImageAlt3=imageAlt3
             :gWindowTitle=windowTitle
+            :gWindowColor=windowColor
         />
-
-    <Teleport to="body">
-        <Transition
-            enter-active-class="transition-opacity duration-200 ease-out"
-            enter-from-class="opacity-0"
-            enter-to-class="opacity-100"
-            leave-active-class="transition-opacity duration-150 ease-in"
-            leave-from-class="opacity-100"
-            leave-to-class="opacity-0"
-        >
-            <div
-                v-if="selectedImage"
-                class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4"
-                @click.self="closeModal"
-            >
-                <button
-                    class="absolute top-5 right-5 text-white/80 hover:text-white text-3xl font-light focus:outline-none"
-                    aria-label="Close image popup"
-                    @click="closeModal"
-                >
-                    &times;
-                </button>
-
-                <img
-                    :src="selectedImage.url"
-                    :alt="selectedImage.alt"
-                    class="max-w-full max-h-[90vh] object-contain rounded-md"
-                >
-            </div>
-        </Transition>
-    </Teleport>
 </div>
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref } from 'vue'
 import Tag from '../atoms/Tag.vue'
 import LinkIcon from '../icons/LinkIcon.vue'
 import WindowComp from '../components/WindowComp.vue'
@@ -87,28 +57,9 @@ defineProps({
     imageAlt1: { type: String },
     imageAlt2: { type: String },
     imageAlt3: { type: String },
-    windowTitle: { type: String }
+    windowTitle: { type: String },
+    windowColor: { type: String }
 });
-
-const selectedImage = ref(null);
-
-const openModal = (url, alt) => {
-    if (!url) return;
-    selectedImage.value = { url, alt };
-};
-
-const closeModal = () => {
-    selectedImage.value = null;
-};
-
-const handleKeyDown = (e) => {
-    if (e.key === 'Escape' && selectedImage.value) {
-        closeModal();
-    }
-};
-
-onMounted(() => window.addEventListener('keydown', handleKeyDown));
-onUnmounted(() => window.removeEventListener('keydown', handleKeyDown));
 </script>
 
 <style scoped>
@@ -119,15 +70,6 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeyDown));
 
 .pop.visible {
     animation: pop 0.25s ease-out 0.2s forwards;
-}
-
-.modal-enter-active .modal-img {
-    animation: pop 0.25s ease-out forwards;
-}
-
-.modal-leave-active {
-    transition: opacity 0.15s ease;
-    opacity: 0;
 }
 
 @keyframes pop {

@@ -1,7 +1,7 @@
 <template>
 <section id="ux-ui" class="section-style-dark">
 <div class="section-inner">
-<h2 ref="typingTitle" class="pixelify-sans-pxlfont typing-title"> >> UX/UI Research & Design</h2>
+<h2 ref="typingTitle" class="pixelify-sans-pxlfont typing-title"> >> UX Research & Design</h2>
     <ProjectCardLeft
             title="Bachelorproject 2026"
             description="This thesis explores how front-end style guides can support accessibility and usability in web
@@ -18,6 +18,7 @@
             imageAlt3="Styleguide colour system showing the brand colour palette"
             imageAlt4="Styleguide table component showing the component layout and styling"
             windowTitle="STYLEGUIDE.TAIYAKI.HTML"
+            windowColor="light"
     />
     <ProjectCardSlider
         title="Prototype Forest App"
@@ -38,6 +39,7 @@
             { url: '/images/forest/forest_figma_prototype3.png', alt: 'Forest app prototype in Figma showing the Profile and Shop sections' }
         ]"
         windowTitle="APP.FOREST.COLLECTION"
+        windowColor="light"
     />
 </div>
 </section>
@@ -76,12 +78,12 @@ onMounted(() => {
 .typing-title.is-visible {
   border-right-color: antiquewhite;
   animation:
-    typing 2.5s steps(23, end) forwards,
+    typing 2.5s steps(20, end) forwards,
     blink-dark 0.75s step-end 2.5s infinite;
 }
 
 @keyframes typing {
   from { width: 0; }
-  to { width: 23.3ch; }
+  to { width: 20.7ch; }
 }
 </style>

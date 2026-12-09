@@ -19,7 +19,7 @@
         </div>
         <!-- Main image -->
         <div class="flex items-center justify-center cursor-pointer">
-            <WindowComp color="light" class="pop" :title=windowTitle>
+            <WindowComp :color="windowColor" class="pop" :title=windowTitle>
                 <img :src="imageUrl1" :alt="imageAlt1" @click="openModal(imageUrl1, imageAlt1)">
             </WindowComp>
         </div>
@@ -33,6 +33,7 @@
             :gImageAlt2=imageAlt3
             :gImageAlt3=imageAlt4
             :gWindowTitle=windowTitle
+            :gWindowColor=windowColor
     />
 
     <Teleport to="body">
@@ -89,7 +90,8 @@ defineProps({
     imageAlt2: { type: String },
     imageAlt3: { type: String },
     imageAlt4: { type: String },
-    windowTitle: { type: String }
+    windowTitle: { type: String },
+    windowColor: { type: String }
 })
 
 const selectedImage = ref(null)

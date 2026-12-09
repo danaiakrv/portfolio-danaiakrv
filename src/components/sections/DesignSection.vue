@@ -1,12 +1,11 @@
 <template>
 <section id="design" class="section-style-light">
 <div class="section-inner">
-<h2 ref="typingTitle" class="pixelify-sans-pxlfont typing-title"> >> Illustration & Design</h2>
+<h2 ref="typingTitle" class="pixelify-sans-pxlfont typing-title"> >> Visual Arts & Design</h2>
     <ProjectCardSlider
-        title="Digital and Traditional Art"
-        description="Drawing traditionally has been my passion since childhood. Over time, I learned to create my artworks
-        in a digital environment as well. Thanks to my school's specialisation, I gained access to professional software
-        that allowed me to further develop my drawing and editing skills."
+        title="Illustration and Art"
+        description="Drawing traditionally has been my passion since childhood. Thanks to my school's specialisation,
+        I gained access to professional software to further develop my drawing skills."
         :tags="['CC Photoshop', 'Clip Studio Paint', 'Sketchbook']"
         :images="[
             { url: '/images/art/Chibiusa.png', alt: 'Fan art of Chibiusa from Sailor Moon' },
@@ -18,7 +17,16 @@
             { url: '/images/art/drawthisinyourstyle.png', alt: 'Attempt of Draw this in your style-challenge by Pernille Oerum' }
         ]"
         windowTitle="ARTWORKS.COLLECTION"
+        windowColor="dark"
     />
+    <!-- <ProjectCardModel
+        title="3D Art and Design"
+        description="As part of my studies in game development, I learned to create 3D models, unwrap UVs and apply textures."
+        :tags="['Autodesk Maya', 'Blender']"
+        modelUrl="/models/pompom.glb"
+        windowTitle="3D.POMPOM.OBJ"
+        windowColor="dark"
+    /> -->
 </div>
 </section>
 </template>
@@ -26,6 +34,7 @@
 <script setup>
 import { onMounted, ref } from 'vue'
 import ProjectCardSlider from '../templates/ProjectCardSlider.vue'
+import ProjectCardModel from '../templates/ProjectCardModel.vue'
 
 const typingTitle = ref(null)
 
@@ -54,12 +63,12 @@ onMounted(() => {
 .typing-title.is-visible {
   border-right-color: #FF698C;
   animation:
-    typing 2.5s steps(21, end) forwards,
+    typing 2.5s steps(20, end) forwards,
     blink-light 0.75s step-end 2.5s infinite;
 }
 
 @keyframes typing {
   from { width: 0; }
-  to { width: 21.7ch; }
+  to { width: 20.3ch; }
 }
 </style>

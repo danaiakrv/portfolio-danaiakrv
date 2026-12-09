@@ -18,6 +18,7 @@
         imageAlt3="Taiyaki user profile page showing account details"
         imageAlt4="Taiyaki admin page for adding, searching and managing user accounts"
         windowTitle="WEB.TAIYAKI.HTML"
+        windowColor="light"
     />
     <ProjectCardLeft
         title="Plantie House Webshop"
@@ -34,6 +35,7 @@
         imageAlt3="Taiyaki checkout page showing three products added to the cart"
         imageAlt4="Taiyaki user profile showing orders with an option to view receipts"
         windowTitle="WEB.PLANTIEHOUSE.HTML"
+        windowColor="light"
     />
 </div>
 </section>

@@ -18,7 +18,7 @@
             </ChatBubbleLeftComp>
         </div>
         <div>
-        <WindowComp color="dark" class="pop" :title=windowTitle>
+        <WindowComp :color="windowColor" class="pop" :title=windowTitle>
             <div class="relative aspect-[16/11] max-w-2xl mx-auto overflow-hidden">
                 <div
                     class="flex h-full transition-transform duration-700 ease-out"
@@ -75,7 +75,8 @@ defineProps({
         type: Array,
         default: () => []
     },
-    windowTitle: { type: String }
+    windowTitle: { type: String },
+    windowColor: { type: String }
 });
 
 const currentIndex = ref(0);

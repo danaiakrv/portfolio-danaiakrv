@@ -17,7 +17,8 @@
         imageAlt1="Game screenshot representing Stage Anger"
         imageAlt2="Game screenshot representing Stage Depression"
         imageAlt3="Game screenshot representing Stage Bargaining"
-        windowTitle="WHERESELEANOR.EXE"
+        windowTitle="GAME.WHERESELEANOR.EXE"
+        windowColor="dark"
     />
     <ProjectCardRight
         title="Riddle Room VR"
@@ -34,7 +35,8 @@
         imageAlt2="Game screenshot showing the handbook for the analogue player"
         imageAlt3="Game screenshot showing the player pressing a button"
         imageAlt4="Game screenshot showing the escape room"
-        windowTitle="RIDDLEROOMVR.EXE"
+        windowTitle="GAME.RIDDLEROOMVR.EXE"
+        windowColor="dark"
     />
 </div>
 </section>

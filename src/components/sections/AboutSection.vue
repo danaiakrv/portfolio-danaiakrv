@@ -1,7 +1,7 @@
 <template>
 <section id="about" class="section-style-light">
 <div class="section-inner">
-    <h2 ref="typingTitle" class="pixelify-sans-pxlfont typing-title mb-5 lg:mb-10"> >> About me</h2>
+    <h2 ref="typingTitle" class="pixelify-sans-pxlfont typing-title mb-10"> >> About me</h2>
         <div class="grid gap-4 grid-cols-1 lg:grid-rows-[auto_1fr] items-start">
           <div class="xl:col-span-2">
             <ChatBubbleLeftComp>
@@ -10,7 +10,7 @@
               functionality and visual appeal.
             </ChatBubbleLeftComp>
           </div>
-          <div class="lg:row-start-2 xl:col-span-2 xl:row-span-2 xl:row-start-2">
+          <div class="lg:row-start-2 xl:col-span-2 xl:row-span-2 xl:row-start-2 xl:mt-10 mb-10 lg:mb-0">
             <div class="lg:grid lg:grid-cols-2 lg:gap-10">
                 <div>
                     <h3>My Skills</h3>
@@ -48,7 +48,7 @@
                         <div class="w-25 h-25 sm:w-16 sm:h-16 flex items-center justify-center">
                           <img src="/icons/icons_art.png" alt="Illustration and Design" class="w-full h-full object-contain duration-300 hover:scale-105">
                         </div>
-                        <p class="!text-xs !text-center leading-tight">Illustration & Design</p>
+                        <p class="!text-xs !text-center leading-tight">Visual Arts & Design</p>
                       </div>
 
 

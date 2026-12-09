@@ -3,7 +3,7 @@
     <!-- 1st supporting image -->
     <div>
         <div class="flex items-center justify-center">
-            <WindowComp color="light" class="pop pop-1" :title=gWindowTitle>
+            <WindowComp :color="gWindowColor" class="pop pop-1" :title=gWindowTitle>
                 <img :src="gImage1"  :alt="gImageAlt1" class="cursor-pointer" @click="openModal(gImage1, gImageAlt1)">
             </WindowComp>
         </div>
@@ -11,7 +11,7 @@
     <!-- 2nd supporting image -->
     <div>
         <div class="flex items-center justify-center">
-            <WindowComp color="light" class="pop pop-2" :title=gWindowTitle>
+            <WindowComp :color="gWindowColor" class="pop pop-2" :title=gWindowTitle>
                 <img :src="gImage2"  :alt="gImageAlt2" class="cursor-pointer" @click="openModal(gImage2, gImageAlt2)">
             </WindowComp>
         </div>
@@ -19,7 +19,7 @@
     <!-- 3rd supporting image -->
     <div>
         <div class="flex items-center justify-center">
-            <WindowComp color="light" class="pop pop-3" :title=gWindowTitle>
+            <WindowComp :color="gWindowColor" class="pop pop-3" :title=gWindowTitle>
                 <img :src="gImage3" :alt="gImageAlt3" class="cursor-pointer" @click="openModal(gImage3, gImageAlt3)">
             </WindowComp>
         </div>
@@ -69,7 +69,8 @@ defineProps({
     gImageAlt1: { type: String },
     gImageAlt2: { type: String },
     gImageAlt3: { type: String },
-    gWindowTitle: { type: String }
+    gWindowTitle: { type: String },
+    gWindowColor: { type: String }
 });
 
 const selectedImage = ref(null);
